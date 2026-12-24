@@ -71,9 +71,8 @@ const config: PickierOptions = {
     // user-typed sub-commands through to bun. Block it project-wide rather
     // than scattering per-file disables.
     'shell/no-eval': 'off',
-    // Newer than most of the migrations, which Stacks 0.75.892 reports as errors.
-    // A warning until they carry the generator's marker.
-    'pickier/no-handrolled-migrations': 'warn',
+    // Schema changes come from the models. Hand-written files may only change data.
+    'pickier/no-handrolled-migrations': ['error', { allowDataMigrations: true }],
   },
 
   ignores: [

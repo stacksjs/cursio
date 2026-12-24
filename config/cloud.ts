@@ -22,9 +22,10 @@ const PORT_API = 3288
  * regenerating and testing them against Postgres first.
  *
  * Academies answer on their own subdomains (`{slug}.cursio.org`) through the
- * wildcard alias on the main site. Its certificate is issued over DNS, with
- * the Porkbun keys in the site's shared `.env` on the box. An academy is also
- * reached at `/a/{slug}`, or through an app that installs @cursio/academy.
+ * wildcard alias on the main site. Its certificate is issued and renewed over
+ * DNS at `infrastructure.dns.provider`, with the token the deploy leaves in a
+ * root-only file on the box. An academy is also reached at `/a/{slug}`, or
+ * through an app that installs @cursio/academy.
  */
 export const tsCloud: TsCloudConfig = {
   project: {
@@ -88,7 +89,11 @@ export const tsCloud: TsCloudConfig = {
       letsEncrypt: { email: 'chris@stacksjs.com', staging: false, autoRenew: true },
     },
 
-    dns: { provider: 'porkbun', domain: APP_DOMAIN },
+    // cursio.org's zone is served by Cloudflare (`dig NS cursio.org`). The
+    // Porkbun keys are still in the environment, but a record written there is
+    // never served. CLOUDFLARE_API_TOKEN needs DNS Edit and Zone Read on this
+    // zone only.
+    dns: { provider: 'cloudflare', domain: APP_DOMAIN },
   },
 
   sites: {

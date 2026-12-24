@@ -5,7 +5,7 @@
     "": {
       "name": "cursio",
       "dependencies": {
-        "@cursio/academy": "workspace:*",
+        "@cursio/academy": "workspace:*0.1.7",
         "@stacksjs/actions": "^0.75.892",
         "@stacksjs/env": "^0.75.892",
         "@stacksjs/path": "^0.75.892",
@@ -13,27 +13,22 @@
         "stacks": "^0.75.892"
       },
       "devDependencies": {
-        "@actions/expressions": "0.3.61",
+        "@actions/expressions": "0.3.62",
         "@stacksjs/components": "0.2.1078",
-        "better-dx": "^0.2.37",
+        "better-dx": "^0.2.47",
         "bun-plugin-stx": "0.2.1078"
       },
       "system": {
         "bun.sh": "1.4.4",
         "curl.se": "^8.22.0",
         "git-scm.org": "^2.47.0",
-        "github.com/mail-os/mail": "^0.3.2",
+        "github.com/mail-os/mail": "^0.3.10",
         "sqlite.org": "^3.47.2"
       }
     },
     "packages/academy": {
       "name": "@cursio/academy",
-      "version": "0.1.7",
-      "peerDependencies": {
-        "@stacksjs/env": ">=0.75.0",
-        "@stacksjs/router": ">=0.75.0"
-      },
-      "optionalPeers": ["@stacksjs/env", "@stacksjs/router"]
+      "version": "0.1.7"
     },
     "packages/cursio": {
       "name": "cursio",
@@ -48,6 +43,178 @@
     }
   },
   "packages": {
+    "@actions/expressions@0.3.62": {
+      "name": "@actions/expressions",
+      "version": "0.3.62",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@actions/expressions/-/expressions-0.3.62.tgz",
+      "integrity": "sha512-z3cIOc3phey4kAUZeVQaAlphewdR3UGp68wyC9KKypMGS4RYTi+jr/qxTzKGV+CI5HIb7WwJn/8yuORNyOuV2w=="
+    },
+    "@stacksjs/actions@0.75.892": {
+      "name": "@stacksjs/actions",
+      "version": "0.75.892",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@stacksjs/actions/-/actions-0.75.892.tgz",
+      "integrity": "sha512-CwdQ35Tdmc3sQXB5FFmwIAfHBTY/N9sdw3kmnCrLh8KpvkG/xw1qGghGgP6EOAjbc6xO/54jIILt/Y5Lh6TcvQ==",
+      "dependencies": {
+        "@babel/parser": "^8.1.2",
+        "@babel/types": "^8.1.2",
+        "@stacksjs/action-runner": "0.75.892",
+        "@stacksjs/ai": "0.75.892",
+        "@stacksjs/analytics": "0.75.892",
+        "@stacksjs/api": "0.75.892",
+        "@stacksjs/auth": "0.75.892",
+        "@stacksjs/build": "0.75.892",
+        "@stacksjs/bumpx": "^0.2.32",
+        "@stacksjs/bunpress": "^0.2.38",
+        "@stacksjs/charts": "0.75.892",
+        "@stacksjs/cli": "0.75.892",
+        "@stacksjs/cloud": "0.75.892",
+        "@stacksjs/cms": "0.75.892",
+        "@stacksjs/components": "^0.2.1067",
+        "@stacksjs/config": "0.75.892",
+        "@stacksjs/database": "0.75.892",
+        "@stacksjs/debugbar": "0.75.892",
+        "@stacksjs/desktop-build": "0.75.892",
+        "@stacksjs/dns": "0.75.892",
+        "@stacksjs/docs": "0.75.892",
+        "@stacksjs/enums": "0.75.892",
+        "@stacksjs/env": "0.75.892",
+        "@stacksjs/error-handling": "0.75.892",
+        "@stacksjs/github": "0.75.892",
+        "@stacksjs/gitit": "^0.2.9",
+        "@stacksjs/i18n": "0.75.892",
+        "@stacksjs/image": "0.75.892",
+        "@stacksjs/logging": "0.75.892",
+        "@stacksjs/logsmith": "^0.2.11",
+        "@stacksjs/mobile": "0.75.892",
+        "@stacksjs/notifications": "0.75.892",
+        "@stacksjs/orm": "0.75.892",
+        "@stacksjs/path": "0.75.892",
+        "@stacksjs/payments": "0.75.892",
+        "@stacksjs/queue": "0.75.892",
+        "@stacksjs/registry": "0.75.892",
+        "@stacksjs/router": "0.75.892",
+        "@stacksjs/rpx": "^0.11.54",
+        "@stacksjs/scheduler": "0.75.892",
+        "@stacksjs/search-engine": "0.75.892",
+        "@stacksjs/security": "0.75.892",
+        "@stacksjs/server": "0.75.892",
+        "@stacksjs/sites": "0.75.892",
+        "@stacksjs/storage": "0.75.892",
+        "@stacksjs/strings": "0.75.892",
+        "@stacksjs/stx": "^0.2.1067",
+        "@stacksjs/tlsx": "^0.13.19",
+        "@stacksjs/ts-cloud": "^0.17.5",
+        "@stacksjs/ts-md": "^0.1.5",
+        "@stacksjs/tunnel": "0.75.892",
+        "@stacksjs/types": "0.75.892",
+        "@stacksjs/utils": "0.75.892",
+        "@stacksjs/whois": "0.75.892",
+        "@ts-charts/plot": "0.2.9",
+        "bun-plugin-stx": "^0.2.1067",
+        "pickier": "^0.4.1"
+      },
+      "peerDependencies": {
+        "craft-native": ">=0.0.505"
+      },
+      "optionalPeers": ["craft-native"]
+    },
+    "@stacksjs/components@0.2.1078": {
+      "name": "@stacksjs/components",
+      "version": "0.2.1078",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@stacksjs/components/-/components-0.2.1078.tgz",
+      "integrity": "sha512-Ik4Q9powQPUwOmj3Dqucw5a3Y9Vymt9kRN+omDiEkH27AzygQz9Wa8CHHmTGOw1IqmGYKF95sfeLxOTjFLiOYA==",
+      "dependencies": {
+        "@iconify-json/f7": "^1.2.2",
+        "@stacksjs/stx": "0.2.1078",
+        "@stacksjs/ts-css": "^0.3.11",
+        "bun-plugin-stx": "0.2.1078",
+        "ts-syntax-highlighter": "^0.2.20",
+        "ts-video-player": "^0.1.11"
+      }
+    },
+    "@stacksjs/env@0.75.892": {
+      "name": "@stacksjs/env",
+      "version": "0.75.892",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@stacksjs/env/-/env-0.75.892.tgz",
+      "integrity": "sha512-MrGGp8tfATKoiLayvTUkdADtz4A+75wTkzcb1DCtSjJZ6V5A3G1+ntavtLEqyDtBztF5xzgLb1tTVbjuLcDLxw==",
+      "dependencies": {
+        "@stacksjs/path": "0.75.892",
+        "@stacksjs/ts-validation": "^0.5.8"
+      }
+    },
+    "@stacksjs/path@0.75.892": {
+      "name": "@stacksjs/path",
+      "version": "0.75.892",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@stacksjs/path/-/path-0.75.892.tgz",
+      "integrity": "sha512-xyGrJUL3atDzpYjh46uzWsTJ50yIoQHL3aSlA2FzU5jsi8EtyRsc2/RStP8Jy8MekAwLmpFVAo3EEA9Uh7aLIQ=="
+    },
+    "@stacksjs/stx@0.2.1078": {
+      "name": "@stacksjs/stx",
+      "version": "0.2.1078",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/@stacksjs/stx/-/stx-0.2.1078.tgz",
+      "integrity": "sha512-3S+QWS4GfoIdf7Ar8qOKKRvh3M7uHR0f74ZtZuRm2618nXEXCc6m7DkW/VoKVMmS3Or4LIjTvIxmTTcGeyeJzQ==",
+      "dependencies": {
+        "@stacksjs/clapp": "^0.2.17",
+        "@stacksjs/desktop": "0.2.1078",
+        "@stacksjs/sanitizer": "0.2.1078",
+        "@stacksjs/ts-css": "^0.3.29",
+        "@stacksjs/ts-i18n": "^0.1.11",
+        "acorn": "^8.16.0",
+        "bunfig": "^0.15.21",
+        "entities": "^9.0.0",
+        "eslint-scope": "^9.1.2",
+        "stx-router": "0.2.1078",
+        "ts-broadcasting": "^0.0.13",
+        "ts-images": "^0.2.22",
+        "ts-syntax-highlighter": "^0.2.1"
+      },
+      "bin": {
+        "stx": "./dist/cli.js"
+      }
+    },
+    "better-dx@0.2.47": {
+      "name": "better-dx",
+      "version": "0.2.47",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/better-dx/-/better-dx-0.2.47.tgz",
+      "integrity": "sha512-MZe0aun9BdZjeI3YOSVGi8xQfpSTbHpNbIjEPtYA37U01KPlvnzP2//bfFjqzjeg8aSOl3RD8Vi2/fZHlImRFg==",
+      "dependencies": {
+        "@dtsx/bun": "^0.12.1",
+        "@stacksjs/bumpx": "^0.2.35",
+        "@stacksjs/bunpress": "^0.2.31",
+        "@stacksjs/clapp": "^0.2.17",
+        "@stacksjs/clarity": "^0.3.33",
+        "@stacksjs/gitlint": "^0.1.9",
+        "@stacksjs/logsmith": "^0.2.16",
+        "@types/bun": "^1.4.4",
+        "bun-git-hooks": "^0.3.3",
+        "bunfig": "^0.15.21",
+        "pickier": "^0.1.102",
+        "ts-error-handling": "^0.1.4",
+        "typescript": "7.1.0-dev.20261011.1"
+      }
+    },
+    "bun-plugin-stx@0.2.1078": {
+      "name": "bun-plugin-stx",
+      "version": "0.2.1078",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/bun-plugin-stx/-/bun-plugin-stx-0.2.1078.tgz",
+      "integrity": "sha512-zSa6792Y3Xz819KEdeYebwcUnRA0nCWEKWbx0ND/elcEFWdCjr3V4YzjyA4SkU+ZU/EsQKbDGTDw1gazLj/0JA==",
+      "dependencies": {
+        "@stacksjs/stx": "0.2.1078",
+        "stx-router": "0.2.1078"
+      },
+      "bin": {
+        "serve": "./dist/serve.js",
+        "stx-serve": "./dist/serve.js"
+      }
+    },
     "bun.sh@1.4.4": {
       "name": "bun.sh",
       "version": "1.4.4",
@@ -60,11 +227,11 @@
       "source": "pantry",
       "resolved": "registry:curl.se/ca-certs@2026.3.19"
     },
-    "curl.se@8.23.0": {
+    "curl.se@8.24.0": {
       "name": "curl.se",
-      "version": "8.23.0",
+      "version": "8.24.0",
       "source": "pantry",
-      "resolved": "registry:curl.se@8.23.0"
+      "resolved": "registry:curl.se@8.24.0"
     },
     "facebook.com/zstd@1.5.7.2": {
       "name": "facebook.com/zstd",
@@ -72,11 +239,11 @@
       "source": "pantry",
       "resolved": "registry:facebook.com/zstd@1.5.7.2"
     },
-    "git-scm.org@2.56.0": {
+    "git-scm.org@2.98.0": {
       "name": "git-scm.org",
-      "version": "2.56.0",
+      "version": "2.98.0",
       "source": "pantry",
-      "resolved": "registry:git-scm.org@2.56.0"
+      "resolved": "registry:git-scm.org@2.98.0"
     },
     "github.com/google/brotli@1.2.0.1": {
       "name": "github.com/google/brotli",
@@ -96,11 +263,29 @@
       "source": "pantry",
       "resolved": "registry:gnome.org/libxml2@2.13.9"
     },
+    "gnu.org/binutils@2.46.0.1": {
+      "name": "gnu.org/binutils",
+      "version": "2.46.0.1",
+      "source": "pantry",
+      "resolved": "registry:gnu.org/binutils@2.46.0.1"
+    },
+    "gnu.org/gcc/libstdcxx@14.3.0": {
+      "name": "gnu.org/gcc/libstdcxx",
+      "version": "14.3.0",
+      "source": "pantry",
+      "resolved": "registry:gnu.org/gcc/libstdcxx@14.3.0"
+    },
     "gnu.org/gettext@0.21.1": {
       "name": "gnu.org/gettext",
       "version": "0.21.1",
       "source": "pantry",
       "resolved": "registry:gnu.org/gettext@0.21.1"
+    },
+    "gnu.org/gmp@6.3.0.1": {
+      "name": "gnu.org/gmp",
+      "version": "6.3.0.1",
+      "source": "pantry",
+      "resolved": "registry:gnu.org/gmp@6.3.0.1"
     },
     "gnu.org/libiconv@1.19.0.2": {
       "name": "gnu.org/libiconv",
@@ -114,11 +299,17 @@
       "source": "pantry",
       "resolved": "registry:gnu.org/libidn2@2.3.8.2"
     },
-    "gnu.org/libunistring@1.4.2.2": {
-      "name": "gnu.org/libunistring",
-      "version": "1.4.2.2",
+    "gnu.org/mpc@1.3.1": {
+      "name": "gnu.org/mpc",
+      "version": "1.3.1",
       "source": "pantry",
-      "resolved": "registry:gnu.org/libunistring@1.4.2.2"
+      "resolved": "registry:gnu.org/mpc@1.3.1"
+    },
+    "gnu.org/mpfr@4.2.2": {
+      "name": "gnu.org/mpfr",
+      "version": "4.2.2",
+      "source": "pantry",
+      "resolved": "registry:gnu.org/mpfr@4.2.2"
     },
     "gnu.org/readline@8.3.0.1": {
       "name": "gnu.org/readline",
@@ -132,11 +323,11 @@
       "source": "pantry",
       "resolved": "registry:invisible-island.net/ncurses@6.6.0.1"
     },
-    "libexpat.github.io@2.10.0.1": {
+    "libexpat.github.io@2.11.0": {
       "name": "libexpat.github.io",
-      "version": "2.10.0.1",
+      "version": "2.11.0",
       "source": "pantry",
-      "resolved": "registry:libexpat.github.io@2.10.0.1"
+      "resolved": "registry:libexpat.github.io@2.11.0"
     },
     "lz4.org@1.11.1": {
       "name": "lz4.org",
@@ -144,11 +335,11 @@
       "source": "pantry",
       "resolved": "registry:lz4.org@1.11.1"
     },
-    "nghttp2.org@1.71.0": {
+    "nghttp2.org@1.72.0": {
       "name": "nghttp2.org",
-      "version": "1.71.0",
+      "version": "1.72.0",
       "source": "pantry",
-      "resolved": "registry:nghttp2.org@1.71.0"
+      "resolved": "registry:nghttp2.org@1.72.0"
     },
     "openssl.org@3.6.5": {
       "name": "openssl.org",
@@ -162,11 +353,114 @@
       "source": "pantry",
       "resolved": "registry:perl.org@5.44.0"
     },
-    "sqlite.org@3.54.1": {
+    "sqlite.org@3.55.0": {
       "name": "sqlite.org",
-      "version": "3.54.1",
+      "version": "3.55.0",
       "source": "pantry",
-      "resolved": "registry:sqlite.org@3.54.1"
+      "resolved": "registry:sqlite.org@3.55.0"
+    },
+    "stacks@0.75.892": {
+      "name": "stacks",
+      "version": "0.75.892",
+      "source": "npm",
+      "resolved": "https://registry.npmjs.org/stacks/-/stacks-0.75.892.tgz",
+      "integrity": "sha512-f+nqvEMHj1WyfLh86hsSufsANewe0qOp1bUvB22GzLKuMkjEpAivysICWcS52+Jm3VAIMTuzuc5zhlwd0hTdQw==",
+      "dependencies": {
+        "@stacksjs/actions": "0.75.892",
+        "@stacksjs/ai": "0.75.892",
+        "@stacksjs/alias": "0.75.892",
+        "@stacksjs/analytics": "0.75.892",
+        "@stacksjs/api": "0.75.892",
+        "@stacksjs/arrays": "0.75.892",
+        "@stacksjs/audio": "0.75.892",
+        "@stacksjs/auth": "0.75.892",
+        "@stacksjs/browser": "0.75.892",
+        "@stacksjs/browser-extension": "0.75.892",
+        "@stacksjs/buddy": "0.75.892",
+        "@stacksjs/build": "0.75.892",
+        "@stacksjs/cache": "0.75.892",
+        "@stacksjs/calendar-api": "0.75.892",
+        "@stacksjs/charts": "0.75.892",
+        "@stacksjs/chat": "0.75.892",
+        "@stacksjs/cli": "0.75.892",
+        "@stacksjs/cloud": "0.75.892",
+        "@stacksjs/cms": "0.75.892",
+        "@stacksjs/collections": "0.75.892",
+        "@stacksjs/commerce": "0.75.892",
+        "@stacksjs/compliance": "0.75.892",
+        "@stacksjs/composables": "0.75.892",
+        "@stacksjs/config": "0.75.892",
+        "@stacksjs/cron": "0.75.892",
+        "@stacksjs/database": "0.75.892",
+        "@stacksjs/datetime": "0.75.892",
+        "@stacksjs/debugbar": "0.75.892",
+        "@stacksjs/defaults": "0.75.892",
+        "@stacksjs/desktop": "^0.2.1067",
+        "@stacksjs/desktop-build": "0.75.892",
+        "@stacksjs/dns": "0.75.892",
+        "@stacksjs/docs": "0.75.892",
+        "@stacksjs/email": "0.75.892",
+        "@stacksjs/enums": "0.75.892",
+        "@stacksjs/env": "0.75.892",
+        "@stacksjs/error-handling": "0.75.892",
+        "@stacksjs/events": "0.75.892",
+        "@stacksjs/faker": "0.75.892",
+        "@stacksjs/feature-flags": "0.75.892",
+        "@stacksjs/features": "0.75.892",
+        "@stacksjs/forms": "0.75.892",
+        "@stacksjs/git": "0.75.892",
+        "@stacksjs/github": "0.75.892",
+        "@stacksjs/health": "0.75.892",
+        "@stacksjs/hq": "0.75.892",
+        "@stacksjs/http": "0.75.892",
+        "@stacksjs/i18n": "0.75.892",
+        "@stacksjs/image": "0.75.892",
+        "@stacksjs/lint": "0.75.892",
+        "@stacksjs/logging": "0.75.892",
+        "@stacksjs/malware": "0.75.892",
+        "@stacksjs/maps": "0.75.892",
+        "@stacksjs/mobile": "0.75.892",
+        "@stacksjs/newsletter": "0.75.892",
+        "@stacksjs/notifications": "0.75.892",
+        "@stacksjs/objects": "0.75.892",
+        "@stacksjs/orm": "0.75.892",
+        "@stacksjs/path": "0.75.892",
+        "@stacksjs/payments": "0.75.892",
+        "@stacksjs/push": "0.75.892",
+        "@stacksjs/query-builder": "0.75.892",
+        "@stacksjs/queue": "0.75.892",
+        "@stacksjs/realtime": "0.75.892",
+        "@stacksjs/registry": "0.75.892",
+        "@stacksjs/repl": "0.75.892",
+        "@stacksjs/router": "0.75.892",
+        "@stacksjs/scheduler": "0.75.892",
+        "@stacksjs/search-engine": "0.75.892",
+        "@stacksjs/security": "0.75.892",
+        "@stacksjs/server": "0.75.892",
+        "@stacksjs/shell": "0.75.892",
+        "@stacksjs/sites": "0.75.892",
+        "@stacksjs/skills": "0.75.892",
+        "@stacksjs/slug": "0.75.892",
+        "@stacksjs/sms": "0.75.892",
+        "@stacksjs/socials": "0.75.892",
+        "@stacksjs/storage": "0.75.892",
+        "@stacksjs/strings": "0.75.892",
+        "@stacksjs/support": "0.75.892",
+        "@stacksjs/telephony": "0.75.892",
+        "@stacksjs/testing": "0.75.892",
+        "@stacksjs/tinker": "0.75.892",
+        "@stacksjs/tlsx": "^0.13.19",
+        "@stacksjs/ts-cloud": "^0.17.5",
+        "@stacksjs/tunnel": "0.75.892",
+        "@stacksjs/types": "0.75.892",
+        "@stacksjs/ui": "0.75.892",
+        "@stacksjs/utils": "0.75.892",
+        "@stacksjs/validation": "0.75.892",
+        "@stacksjs/video": "0.75.892",
+        "@stacksjs/waf": "0.75.892",
+        "@stacksjs/whois": "0.75.892",
+        "bun-query-builder": "^0.6.13"
+      }
     },
     "tukaani.org/xz@5.8.2": {
       "name": "tukaani.org/xz",

@@ -57,7 +57,7 @@
     "probe:integrations": "./buddy integrations:probe"
   },
   "dependencies": {
-    "@cursio/academy": "workspace:*",
+    "@cursio/academy": "workspace:*0.1.7",
     "@stacksjs/actions": "^0.75.892",
     "@stacksjs/env": "^0.75.892",
     "@stacksjs/path": "^0.75.892",
@@ -79,9 +79,9 @@
     "commit-msg": "bun x gitlint --edit \"$1\""
   },
   "devDependencies": {
-    "@actions/expressions": "0.3.61",
+    "@actions/expressions": "0.3.62",
     "@stacksjs/components": "0.2.1078",
-    "better-dx": "^0.2.37",
+    "better-dx": "^0.2.47",
     "bun-plugin-stx": "0.2.1078"
   },
   "overrides": {

@@ -74,7 +74,7 @@ onMount(async () => {
     <section class="mt-12" :hidden="(report()?.enrolled || 0) === 0" aria-labelledby="weeks-heading">
       <h2 id="weeks-heading" class="font-semibold text-ink text-xl tracking-tight">New enrollments, last eight weeks</h2>
       <ol class="flex gap-2 items-end mt-5 h-40">
-        <li :for="entry in report()?.enrollments || []" class="flex flex-1 flex-col gap-2 items-center justify-end h-full">
+        <li :for="entry in report()?.enrollments || []" :key="entry.week" class="flex flex-1 flex-col gap-2 items-center justify-end h-full">
           <span class="tabular-nums text-ink text-xs">{{ entry.count }}</span>
           <span class="min-h-1 w-full bg-accent rounded-t-md" :style="'height: ' + barHeight(entry.count)" aria-hidden="true"></span>
           <span class="text-muted text-xs whitespace-nowrap">{{ weekLabel(entry.week) }}</span>
@@ -86,7 +86,7 @@ onMount(async () => {
       <h2 id="funnel-heading" class="font-semibold text-ink text-xl tracking-tight">Where learners stop</h2>
       <p class="mt-1 max-w-[65ch] text-muted text-sm">Each lesson with the share of enrolled learners who completed it, and how many fewer than the lesson before.</p>
       <ol class="flex flex-col gap-3 mt-5">
-        <li :for="step in report()?.funnel || []" class="grid gap-x-4 gap-y-1 grid-cols-1 md:grid-cols-12 md:items-center">
+        <li :for="step in report()?.funnel || []" :key="step.lessonId" class="grid gap-x-4 gap-y-1 grid-cols-1 md:grid-cols-12 md:items-center">
           <p class="md:col-span-5 min-w-0 text-ink text-sm truncate"><span class="tabular-nums text-muted">{{ step.number }}.</span> {{ step.title }}</p>
           <div class="overflow-hidden md:col-span-5 h-2 bg-tint rounded-full" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="step.percent" :aria-label="'Completed ' + step.title">
             <div class="h-full bg-accent rounded-full" :style="'width: ' + step.percent + '%'"></div>
@@ -100,11 +100,11 @@ onMount(async () => {
       <h2 id="quizzes-heading" class="font-semibold text-ink text-xl tracking-tight">Quizzes</h2>
       <p class="mt-1 max-w-[65ch] text-muted text-sm">Questions are listed hardest first: the ones fewest answers got right.</p>
       <ul class="flex flex-col gap-4 mt-5">
-        <li :for="quiz in report()?.quizzes || []" class="p-5 bg-surface border border-line rounded-2xl">
+        <li :for="quiz in report()?.quizzes || []" :key="quiz.lessonId" class="p-5 bg-surface border border-line rounded-2xl">
           <p class="font-medium text-ink">{{ quiz.title }}</p>
           <p class="mt-1 tabular-nums text-muted text-sm">{{ quiz.sat }} sat it, {{ quiz.passed }} passed ({{ quiz.passRate }}%), average {{ quiz.averagePercent }}%</p>
           <ol class="flex flex-col gap-2 mt-4 pt-4 border-line border-t">
-            <li :for="item in quiz.items" class="grid gap-x-4 gap-y-1 grid-cols-1 md:grid-cols-12 md:items-center">
+            <li :for="item in quiz.items" :key="item.questionId" class="grid gap-x-4 gap-y-1 grid-cols-1 md:grid-cols-12 md:items-center">
               <p class="md:col-span-8 min-w-0 text-ink text-sm">{{ item.prompt }}</p>
               <p class="md:col-span-4 tabular-nums text-muted text-sm md:text-right">{{ item.percentCorrect }}% right, {{ item.correct }} of {{ item.answered }}</p>
             </li>

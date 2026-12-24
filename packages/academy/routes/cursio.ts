@@ -98,12 +98,18 @@ async function forward(request: any, method: 'GET' | 'POST', upstream: string): 
   })
 }
 
-// The components' own stylesheet, served from the package so an app links it
-// instead of copying it: `<link rel="stylesheet" href="/api/cursio/academy.css">`.
-route.get('/academy.css', async () => {
+/**
+ * The components' own stylesheet, served from the package so an app links it
+ * instead of copying it: `<link rel="stylesheet" href="/api/cursio/academy.css">`.
+ * It stays here rather than in an action: an action is looked up in the app
+ * that installs the package, which does not have it.
+ */
+async function stylesheet(): Promise<Response> {
   const sheet = Bun.file(new URL('../styles/academy.css', import.meta.url))
   return new Response(await sheet.text(), { headers: { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=300' } })
-})
+}
+
+route.get('/academy.css', stylesheet)
 
 for (const [method, path, upstream] of forwarded) {
   if (method === 'GET')

@@ -22,9 +22,17 @@ const passPoints = state('50')
 // or removed, so typing never redraws the row being typed in.
 let rows = []
 const criteria = state([])
+// A criterion has no id of its own, so each row gets one here: removing a row
+// must not hand its fields to the row below it.
+let lastRowId = 0
 
 const total = derived(() => criteria().reduce((sum, row) => sum + (Number(row.points) || 0), 0))
 const hasRubric = derived(() => criteria().some(row => row.title.trim() !== ''))
+
+function draftRow(row) {
+  lastRowId += 1
+  return { ...row, id: lastRowId }
+}
 
 function draw() {
   criteria.set(rows.map(row => ({ ...row })))
@@ -41,7 +49,7 @@ function setRow(index, field, value) {
 
 function addRow() {
   if (rows.length < 20) {
-    rows.push({ title: '', points: 10 })
+    rows.push(draftRow({ title: '', points: 10 }))
     draw()
   }
 }
@@ -56,7 +64,7 @@ async function load() {
     const data = await dashboardApi(base)
     maxPoints.set(String(data.assignment.max_points))
     passPoints.set(String(data.assignment.pass_points))
-    rows = data.assignment.rubric.map(row => ({ ...row }))
+    rows = data.assignment.rubric.map(draftRow)
     draw()
     loaded.set(true)
   }
@@ -100,7 +108,7 @@ onMount(load)
       <legend class="px-2 font-medium text-ink">Rubric</legend>
       <p class="text-muted text-sm">Optional. Each criterion gets its own score, and the total is their sum. Leave it empty to give one overall score.</p>
       <ul class="flex flex-col gap-2 mt-4">
-        <li :for="(row, index) in criteria()" class="flex gap-2 items-center">
+        <li :for="(row, index) in criteria()" :key="row.id" class="flex gap-2 items-center">
           <input type="text" class="flex-1 px-4 h-11 min-w-0 text-ink bg-page border border-line rounded-xl" :aria-label="'Criterion ' + (index + 1)" :value="row.title" @input="setRow(index, 'title', $event.target.value)">
           <input type="number" min="1" max="100" class="px-3 h-11 w-24 tabular-nums text-ink bg-page border border-line rounded-xl" :aria-label="'Points for criterion ' + (index + 1)" :value="row.points" @change="setRow(index, 'points', $event.target.value)">
           <button type="button" class="inline-flex items-center justify-center shrink-0 size-11 text-muted hover:text-ink rounded-full" :aria-label="'Remove criterion ' + (index + 1)" @click="removeRow(index)"><span class="size-4 i-hugeicons-delete-02" aria-hidden="true"></span></button>

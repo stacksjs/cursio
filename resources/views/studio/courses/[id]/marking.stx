@@ -135,7 +135,7 @@ onMount(load)
 
     <div class="grid gap-8 grid-cols-1 lg:grid-cols-12 mt-8">
       <ul class="flex flex-col gap-2 lg:col-span-5">
-        <li :for="entry in submissions()">
+        <li :for="entry in submissions()" :key="entry.id">
           <button type="button" class="flex flex-col gap-1 p-4 w-full text-left border rounded-2xl transition-colors" :class="openId() === entry.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:bg-tint'" @click="pick(entry)">
             <span class="font-medium text-ink">{{ entry.learnerName }}</span>
             <span class="text-muted text-sm">{{ entry.lessonTitle }}{{ entry.essay ? ', essay answer' : '' }}</span>
@@ -158,7 +158,7 @@ onMount(load)
 
           <form class="mt-6 pt-6 border-line border-t" :hidden="open()?.status === 'passed'" @submit.prevent="mark()">
             <ul class="flex flex-col gap-3" :hidden="(open()?.rubric.length || 0) === 0">
-              <li :for="(criterion, index) in open()?.rubric || []" class="flex gap-3 items-center">
+              <li :for="(criterion, index) in open()?.rubric || []" :key="open()?.id + ':' + index" class="flex gap-3 items-center">
                 <span class="flex-1 text-ink text-sm">{{ criterion.title }}</span>
                 <input type="number" min="0" :max="criterion.points" required class="px-3 h-11 w-24 tabular-nums text-ink bg-page border border-line rounded-xl" :aria-label="'Score for ' + criterion.title" :value="open()?.rubric_scores[index] ?? ''" @input="setScore(index, $event.target.value)">
                 <span class="w-16 tabular-nums text-muted text-sm">of {{ criterion.points }}</span>

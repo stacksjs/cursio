@@ -187,7 +187,7 @@ onMount(load)
     <p class="mt-8 p-6 text-muted bg-tint rounded-2xl" :hidden="learners().length > 0">Nobody has enrolled yet. Learners appear here as soon as they do.</p>
 
     <ul class="flex flex-col gap-3 mt-8">
-      <li :for="learner in learners()" class="p-5 bg-surface border border-line rounded-2xl" :class="learner.status === 'revoked' ? 'opacity-70' : ''">
+      <li :for="learner in learners()" :key="learner.enrollmentId" class="p-5 bg-surface border border-line rounded-2xl" :class="learner.status === 'revoked' ? 'opacity-70' : ''">
         <div class="grid gap-4 grid-cols-1 md:grid-cols-12 md:items-center">
           <div class="md:col-span-4 min-w-0">
             <p class="font-medium text-ink truncate">{{ learner.name }}</p>
@@ -207,7 +207,7 @@ onMount(load)
           </div>
         </div>
         <ul class="flex flex-col gap-1 mt-4 pt-4 border-line border-t" :hidden="quizzes().length + assignments().length === 0">
-          <li :for="result in results(learner)" class="flex flex-wrap gap-x-3 gap-y-1 items-center text-sm">
+          <li :for="result in results(learner)" :key="result.lessonId" class="flex flex-wrap gap-x-3 gap-y-1 items-center text-sm">
             <span class="shrink-0 size-4" :class="result.passed ? 'i-hugeicons-checkmark-circle-02 text-accent' : result.icon + ' text-muted'" aria-hidden="true"></span>
             <span class="text-ink">{{ result.title }}</span>
             <span class="tabular-nums text-muted">{{ result.text }}</span>
@@ -221,7 +221,7 @@ onMount(load)
       <h2 id="reviews-heading" class="font-semibold text-ink text-xl tracking-tight">Reviews</h2>
       <p class="mt-1 max-w-[65ch] text-muted text-sm">What learners wrote about this course. A review you take down stops counting and is no longer shown, but is kept here.</p>
       <ul class="flex flex-col gap-3 mt-5">
-        <li :for="review in reviews()" class="p-5 bg-surface border border-line rounded-2xl" :class="review.hidden ? 'opacity-70' : ''">
+        <li :for="review in reviews()" :key="review.id" class="p-5 bg-surface border border-line rounded-2xl" :class="review.hidden ? 'opacity-70' : ''">
           <div class="flex flex-wrap gap-3 items-center justify-between">
             <p class="text-sm"><span class="font-medium text-ink">{{ review.author }}</span> <span class="tabular-nums text-muted">{{ review.rating }} of 5, {{ day(review.createdAt) }}</span></p>
             <button type="button" class="inline-flex items-center px-3 h-9 text-ink text-sm hover:bg-tint rounded-full" :disabled="busy()" @click="setHidden(review.id, !review.hidden)">{{ review.hidden ? 'Put back' : 'Take down' }}</button>

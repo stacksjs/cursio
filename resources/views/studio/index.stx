@@ -142,7 +142,7 @@ onMount(load)
     <p class="mt-2 text-muted">{{ academy()?.name }} <span class="font-mono text-sm">/a/{{ academy()?.slug }}</span></p>
 
     <nav class="flex flex-wrap gap-2 mt-4" :hidden="academies().length < 2" aria-label="Your academies">
-      <a :for="item in academies()" :href="'/studio?academy=' + item.id" class="inline-flex items-center px-4 h-10 text-sm border rounded-full" :class="item.id === academy()?.id ? 'border-accent bg-accent-soft text-ink' : 'border-line text-muted hover:text-ink'" :aria-current="item.id === academy()?.id ? 'page' : 'false'">{{ item.name }}</a>
+      <a :for="item in academies()" :key="item.id" :href="'/studio?academy=' + item.id" class="inline-flex items-center px-4 h-10 text-sm border rounded-full" :class="item.id === academy()?.id ? 'border-accent bg-accent-soft text-ink' : 'border-line text-muted hover:text-ink'" :aria-current="item.id === academy()?.id ? 'page' : 'false'">{{ item.name }}</a>
     </nav>
 
     <fieldset class="mt-6">
@@ -164,7 +164,7 @@ onMount(load)
     <p class="mt-8 text-muted" :hidden="courses().length > 0">No courses yet. Name your first one above.</p>
 
     <ul class="flex flex-col gap-3 mt-8">
-      <li :for="course in courses()">
+      <li :for="course in courses()" :key="course.id">
         <a :href="`/studio/courses/${course.id}`" class="flex gap-4 items-center justify-between p-5 bg-surface hover:bg-tint border border-line rounded-2xl transition-colors">
           <span class="font-medium text-ink">{{ course.title }}</span>
           <span class="text-muted text-sm">{{ course.status === 'published' ? 'Published' : 'Draft' }}</span>
@@ -176,7 +176,7 @@ onMount(load)
       <h2 id="banks-heading" class="font-semibold text-ink text-xl tracking-tight">Question banks</h2>
       <p class="mt-1 max-w-[65ch] text-muted text-sm">Questions kept apart from any one quiz. A quiz that draws from a bank asks each attempt a different handful.</p>
       <ul class="flex flex-col gap-3 mt-5">
-        <li :for="bank in bankList()">
+        <li :for="bank in bankList()" :key="bank.id">
           <a :href="`/studio/banks/${bank.id}`" class="flex gap-4 items-center justify-between p-5 bg-surface hover:bg-tint border border-line rounded-2xl transition-colors">
             <span class="font-medium text-ink">{{ bank.title }}</span>
             <span class="text-muted text-sm">{{ bankLine(bank) }}</span>

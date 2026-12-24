@@ -56,17 +56,25 @@ const options = state([])
 // The same arrangement for the pairs of a matching question.
 let pairRows = []
 const pairs = state([])
+// Rows have no id of their own until they are saved, so each gets one here:
+// removing a row must not hand its fields to the row below it.
+let lastRowId = 0
 
 const totalPoints = derived(() => questions().reduce((sum, question) => sum + question.points, 0))
+
+function draftRow(row) {
+  lastRowId += 1
+  return { ...row, id: lastRowId }
+}
 
 function drawOptions() {
   options.set(rows.map(row => ({ ...row })))
 }
 
 function blankRows() {
-  rows = [{ label: '', correct: true }, { label: '', correct: false }, { label: '', correct: false }]
+  rows = [{ label: '', correct: true }, { label: '', correct: false }, { label: '', correct: false }].map(draftRow)
   drawOptions()
-  pairRows = [{ left: '', right: '' }, { left: '', right: '' }, { left: '', right: '' }]
+  pairRows = [{ left: '', right: '' }, { left: '', right: '' }, { left: '', right: '' }].map(draftRow)
   drawPairs()
 }
 
@@ -81,7 +89,7 @@ function setPair(index, side, value) {
 
 function addPair() {
   if (pairRows.length < 12) {
-    pairRows.push({ left: '', right: '' })
+    pairRows.push(draftRow({ left: '', right: '' }))
     drawPairs()
   }
 }
@@ -217,12 +225,12 @@ function edit(questionId) {
   }
   else if (question.kind === 'single' || question.kind === 'multiple' || question.kind === 'ordering') {
     blankRows()
-    rows = question.options.map(option => ({ label: option.label, correct: option.is_correct }))
+    rows = question.options.map(option => draftRow({ label: option.label, correct: option.is_correct }))
     drawOptions()
   }
   else if (question.kind === 'matching') {
     blankRows()
-    pairRows = (question.accepted?.pairs || []).map(pair => ({ ...pair }))
+    pairRows = (question.accepted?.pairs || []).map(draftRow)
     drawPairs()
   }
   else {
@@ -245,7 +253,7 @@ function mark(index) {
 
 function addRow() {
   if (rows.length < 12) {
-    rows.push({ label: '', correct: false })
+    rows.push(draftRow({ label: '', correct: false }))
     drawOptions()
   }
 }
@@ -328,7 +336,7 @@ onMount(() => {
     <p class="mt-1 text-muted text-sm">{{ questions().length }} {{ questions().length === 1 ? 'question' : 'questions' }}, {{ totalPoints() }} {{ totalPoints() === 1 ? 'point' : 'points' }}</p>
 
     <ol class="flex flex-col gap-3 mt-8">
-      <li :for="question in questions()" class="p-5 bg-surface border border-line rounded-2xl" :class="editing() === question.id ? 'border-accent' : ''">
+      <li :for="question in questions()" :key="question.id" class="p-5 bg-surface border border-line rounded-2xl" :class="editing() === question.id ? 'border-accent' : ''">
         <div class="flex flex-wrap gap-2 items-start justify-between">
           <div class="flex-1 min-w-0">
             <p class="text-muted text-xs">{{ kindLabels[question.kind] }}, {{ question.points }} {{ question.points === 1 ? 'point' : 'points' }}</p>
@@ -374,7 +382,7 @@ onMount(() => {
         <legend class="font-medium text-ink text-sm">{{ kind() === 'ordering' ? 'Items' : 'Answers' }}</legend>
         <p class="mt-1 text-muted text-sm">{{ kind() === 'ordering' ? 'Write them in the right order. Learners get them shuffled.' : (kind() === 'single' ? 'Mark the one that is correct.' : 'Mark every one that is correct. A learner must pick exactly those.') }}</p>
         <ul class="flex flex-col gap-2 mt-3">
-          <li :for="(option, index) in options()" class="flex gap-2 items-center">
+          <li :for="(option, index) in options()" :key="option.id" class="flex gap-2 items-center">
             <button type="button" class="inline-flex items-center justify-center shrink-0 size-11 border rounded-xl" :class="option.correct ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-muted'" :hidden="kind() === 'ordering'" :aria-pressed="option.correct" :aria-label="'Answer ' + (index + 1) + ' is correct'" @click="mark(index)"><span class="size-5 i-hugeicons-checkmark-circle-02" aria-hidden="true"></span></button>
             <input type="text" class="flex-1 px-4 h-11 min-w-0 text-ink bg-surface border border-line rounded-xl" :aria-label="'Answer ' + (index + 1)" :value="option.label" @input="setLabel(index, $event.target.value)">
             <button type="button" class="inline-flex items-center justify-center shrink-0 size-11 text-muted hover:text-ink rounded-full" :aria-label="'Remove answer ' + (index + 1)" :disabled="options().length <= 2" @click="removeRow(index)"><span class="size-4 i-hugeicons-delete-02" aria-hidden="true"></span></button>
@@ -387,7 +395,7 @@ onMount(() => {
         <legend class="font-medium text-ink text-sm">Pairs</legend>
         <p class="mt-1 text-muted text-sm">Each item on the left and what it goes with. Learners get the right-hand side shuffled.</p>
         <ul class="flex flex-col gap-2 mt-3">
-          <li :for="(pair, index) in pairs()" class="flex gap-2 items-center">
+          <li :for="(pair, index) in pairs()" :key="pair.id" class="flex gap-2 items-center">
             <input type="text" class="flex-1 px-4 h-11 min-w-0 text-ink bg-surface border border-line rounded-xl" :aria-label="'Item ' + (index + 1)" :value="pair.left" @input="setPair(index, 'left', $event.target.value)">
             <span class="shrink-0 size-4 text-muted i-hugeicons-arrow-right-01" aria-hidden="true"></span>
             <input type="text" class="flex-1 px-4 h-11 min-w-0 text-ink bg-surface border border-line rounded-xl" :aria-label="'Match for item ' + (index + 1)" :value="pair.right" @input="setPair(index, 'right', $event.target.value)">
@@ -491,7 +499,7 @@ onMount(() => {
           <label for="quiz-bank" class="block font-medium text-ink text-sm">Also draw from a bank</label>
           <select id="quiz-bank" x-model="bankId" aria-describedby="quiz-bank-help" class="mt-2 px-3 h-11 w-full text-ink bg-page border border-line rounded-xl">
             <option value="">No bank</option>
-            <option :for="bank in banks()" :value="String(bank.id)">{{ bank.title }} ({{ bank.questions }})</option>
+            <option :for="bank in banks()" :key="bank.id" :value="String(bank.id)">{{ bank.title }} ({{ bank.questions }})</option>
           </select>
           <p id="quiz-bank-help" class="mt-2 text-muted text-sm">Each attempt gets the questions above plus a fresh handful from the bank.</p>
         </div>

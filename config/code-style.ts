@@ -71,12 +71,9 @@ const config: PickierOptions = {
     // user-typed sub-commands through to bun. Block it project-wide rather
     // than scattering per-file disables.
     'shell/no-eval': 'off',
-    // Rules newer than this code, which Stacks 0.75.892 turns on as errors.
-    // Warnings until the migrations come from the models, every `:for` has a
-    // `:key`, and the academy stylesheet route is an action.
+    // Newer than most of the migrations, which Stacks 0.75.892 reports as errors.
+    // A warning until they carry the generator's marker.
     'pickier/no-handrolled-migrations': 'warn',
-    'pickier/no-inline-route-handlers': 'warn',
-    'stx/require-for-key': 'warn',
   },
 
   ignores: [

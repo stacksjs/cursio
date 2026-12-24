@@ -590,7 +590,7 @@ function workStatus() {
 /** What a marker wrote back on the essay answers, newest attempt first. */
 function markerNotes() {
   const attempts = quiz()?.attempts || []
-  return [...attempts].reverse().flatMap(item => item.notes || [])
+  return [...attempts].reverse().flatMap(item => (item.notes || []).map((note, place) => ({ ...note, key: `${item.id}:${place}` })))
 }
 
 function attemptsNote() {
@@ -723,7 +723,7 @@ onMount(async () => {
         <video class="aspect-video mt-4 w-full bg-black rounded-xl" controls playsinline preload="metadata" :hidden="!openLesson()?.video_url" hidden :src="openLesson()?.video_url || ''" @loadedmetadata="ready($event.target)" @timeupdate="watched($event.target)" @ended="ended()"></video>
         <div class="flex flex-wrap gap-2 items-center mt-3" :hidden="!openLesson()?.video_url" hidden role="group" aria-label="Playback speed">
           <span class="text-muted text-xs">Speed</span>
-          <button :for="value in speeds" type="button" class="inline-flex items-center px-3 h-9 tabular-nums text-xs border rounded-full" :class="speed() === value ? 'border-accent bg-accent-soft text-ink' : 'border-line text-muted'" :aria-pressed="speed() === value" @click="setSpeed(value)">{{ value }}x</button>
+          <button :for="value in speeds" :key="value" type="button" class="inline-flex items-center px-3 h-9 tabular-nums text-xs border rounded-full" :class="speed() === value ? 'border-accent bg-accent-soft text-ink' : 'border-line text-muted'" :aria-pressed="speed() === value" @click="setSpeed(value)">{{ value }}x</button>
         </div>
         <div class="mt-4 notes" x-html="openLesson()?.body_html || ''"></div>
         <p class="mt-6 p-4 text-ink text-sm bg-accent-soft rounded-xl" :hidden="enrolled() || openLesson() === null">This one is free. Enroll to open the rest and keep your place.</p>
@@ -732,7 +732,7 @@ onMount(async () => {
         <div class="mt-6 pt-6 border-line border-t" :hidden="task() === null" hidden>
           <p class="tabular-nums text-muted text-sm">{{ task()?.maxPoints }} points, {{ task()?.passPoints }} to pass</p>
           <ul class="flex flex-col gap-1 mt-3" :hidden="(task()?.rubric.length || 0) === 0">
-            <li :for="(criterion, index) in task()?.rubric || []" class="flex gap-3 justify-between text-sm">
+            <li :for="(criterion, index) in task()?.rubric || []" :key="index" class="flex gap-3 justify-between text-sm">
               <span class="text-ink">{{ criterion.title }}</span>
               <span class="tabular-nums text-muted">{{ task()?.submission?.rubric_scores[index] ?? '' }}{{ task()?.submission?.score === null || task()?.submission?.score === undefined ? '' : ' of ' }}{{ criterion.points }}</span>
             </li>
@@ -779,7 +779,7 @@ onMount(async () => {
             <p class="mt-6 p-5 text-ink bg-tint rounded-2xl" :hidden="!quiz()?.waiting || result() !== null" hidden role="status">Your last attempt is waiting for a mark. The result shows here once your instructor has read it.</p>
 
             <ul class="flex flex-col gap-3 mt-4" :hidden="markerNotes().length === 0 || result() !== null">
-              <li :for="note in markerNotes()" class="p-4 border border-line rounded-xl">
+              <li :for="note in markerNotes()" :key="note.key" class="p-4 border border-line rounded-xl">
                 <p class="text-ink text-sm">{{ note.prompt }}</p>
                 <p class="mt-1 font-medium tabular-nums text-ink text-sm">{{ note.points }} of {{ note.max }} points</p>
                 <p class="mt-1 text-muted text-sm whitespace-pre-line" :hidden="!note.feedback">{{ note.feedback || '' }}</p>
@@ -787,7 +787,7 @@ onMount(async () => {
             </ul>
 
             <ol class="flex flex-col gap-3 mt-4" :hidden="result() === null || result()?.pending" hidden>
-              <li :for="item in reviewed()" class="flex gap-3 items-start">
+              <li :for="item in reviewed()" :key="item.id" class="flex gap-3 items-start">
                 <span class="shrink-0 mt-0.5 size-5" :class="item.correct ? 'i-hugeicons-checkmark-circle-02 text-accent' : 'i-hugeicons-cancel-circle text-muted'" aria-hidden="true"></span>
                 <div class="min-w-0">
                   <p class="text-ink text-sm">{{ item.prompt }} <span class="sr-only">{{ item.correct ? 'Correct' : 'Incorrect' }}</span></p>
@@ -808,12 +808,12 @@ onMount(async () => {
           <form class="mt-6" :hidden="attempt() === null" hidden @submit.prevent="submitQuiz()">
             <p class="inline-flex sticky top-20 z-10 gap-2 items-center px-4 h-10 font-medium tabular-nums text-ink text-sm bg-tint rounded-full" :hidden="remaining() < 0" hidden role="timer"><span class="size-4 i-hugeicons-timer-02" aria-hidden="true"></span><span x-text="clock()"></span></p>
             <ol class="flex flex-col gap-8 mt-4">
-              <li :for="(question, index) in attempt()?.questions || []">
+              <li :for="(question, index) in attempt()?.questions || []" :key="question.id">
                 <p class="font-medium text-ink"><span class="tabular-nums text-muted">{{ index + 1 }}.</span> {{ question.prompt }}</p>
                 <p class="mt-1 text-muted text-xs" :hidden="question.kind !== 'multiple'">Pick every answer that applies.</p>
                 <p class="mt-1 text-muted text-xs" :hidden="question.kind !== 'ordering'">Put these in order with the arrows.</p>
                 <ol class="flex flex-col gap-2 mt-3" :hidden="question.kind !== 'ordering'">
-                  <li :for="(option, place) in arranged(question)" class="flex gap-2 items-center px-4 py-2 text-sm border border-line rounded-xl">
+                  <li :for="(option, place) in arranged(question)" :key="option.id" class="flex gap-2 items-center px-4 py-2 text-sm border border-line rounded-xl">
                     <span class="w-5 tabular-nums text-muted">{{ place + 1 }}</span>
                     <span class="flex-1 text-ink">{{ option.label }}</span>
                     <button type="button" class="inline-flex items-center justify-center size-9 text-muted hover:text-ink rounded-full disabled:opacity-40" :aria-label="'Move ' + option.label + ' up'" :disabled="place === 0" @click="shift(question.id, option.id, -1)"><span class="size-4 i-hugeicons-arrow-up-01" aria-hidden="true"></span></button>
@@ -821,16 +821,16 @@ onMount(async () => {
                   </li>
                 </ol>
                 <ul class="flex flex-col gap-2 mt-3" :hidden="question.kind !== 'matching'">
-                  <li :for="(left, place) in question.lefts || []" class="grid gap-2 grid-cols-1 sm:grid-cols-2 sm:items-center">
+                  <li :for="(left, place) in question.lefts || []" :key="place" class="grid gap-2 grid-cols-1 sm:grid-cols-2 sm:items-center">
                     <span class="text-ink text-sm">{{ left }}</span>
                     <select class="px-3 h-11 w-full text-ink bg-page border border-line rounded-xl" :aria-label="'Match for ' + left" @change="match(question.id, place, $event.target.value)">
                       <option value="">Choose</option>
-                      <option :for="right in question.rights || []" :value="right">{{ right }}</option>
+                      <option :for="(right, spot) in question.rights || []" :key="spot" :value="right">{{ right }}</option>
                     </select>
                   </li>
                 </ul>
                 <div class="flex flex-col gap-2 mt-3" :hidden="question.options.length === 0 || question.kind === 'ordering'">
-                  <button :for="option in question.options" type="button" class="flex gap-3 items-center px-4 py-3 w-full text-left text-sm border rounded-xl transition-colors" :class="isPicked(question.id, option.id) ? 'border-accent bg-accent-soft text-ink' : 'border-line text-ink hover:bg-tint'" :aria-pressed="isPicked(question.id, option.id)" @click="pick(question.id, question.kind, option.id)">
+                  <button :for="option in question.options" :key="option.id" type="button" class="flex gap-3 items-center px-4 py-3 w-full text-left text-sm border rounded-xl transition-colors" :class="isPicked(question.id, option.id) ? 'border-accent bg-accent-soft text-ink' : 'border-line text-ink hover:bg-tint'" :aria-pressed="isPicked(question.id, option.id)" @click="pick(question.id, question.kind, option.id)">
                     <span class="shrink-0 size-5" :class="isPicked(question.id, option.id) ? 'i-hugeicons-checkmark-circle-02 text-accent' : 'i-hugeicons-circle text-muted'" aria-hidden="true"></span>
                     <span>{{ option.label }}</span>
                   </button>
@@ -848,7 +848,7 @@ onMount(async () => {
           <h3 id="notes-heading" class="font-semibold text-ink text-lg tracking-tight">Your notes</h3>
           <p class="mt-1 text-muted text-sm">Only you can see these.</p>
           <ul class="flex flex-col gap-3 mt-4">
-            <li :for="note in notes() || []" class="flex gap-3 items-start p-4 bg-page border border-line rounded-xl">
+            <li :for="note in notes() || []" :key="note.id" class="flex gap-3 items-start p-4 bg-page border border-line rounded-xl">
               <button type="button" class="shrink-0 px-2 h-7 font-mono tabular-nums text-accent text-xs bg-accent-soft rounded-full" :hidden="note.seconds === null" :aria-label="'Go to ' + note.clock" @click="seekTo(note.seconds)">{{ note.clock }}</button>
               <p class="flex-1 min-w-0 leading-relaxed text-ink whitespace-pre-line">{{ note.body }}</p>
               <button type="button" class="inline-flex items-center justify-center shrink-0 size-9 text-muted hover:text-ink rounded-full" aria-label="Remove this note" @click="removeNote(note.id)"><span class="size-4 i-hugeicons-delete-02" aria-hidden="true"></span></button>
@@ -866,7 +866,7 @@ onMount(async () => {
           <h3 id="discussion-heading" class="font-semibold text-ink text-lg tracking-tight">Discussion</h3>
           <p class="mt-2 text-muted text-sm" :hidden="(comments() || []).length > 0">Nobody has commented yet. Ask the first question.</p>
           <ul class="flex flex-col gap-4 mt-4">
-            <li :for="comment in comments() || []" class="p-4 bg-page border border-line rounded-xl">
+            <li :for="comment in comments() || []" :key="comment.id" class="p-4 bg-page border border-line rounded-xl">
               <p class="flex flex-wrap gap-x-2 gap-y-1 items-center text-sm">
                 <span class="font-medium text-ink">{{ comment.author }}</span>
                 <span class="px-2 py-0.5 font-medium text-accent text-xs bg-accent-soft rounded-full" :hidden="!comment.staff">Instructor</span>
@@ -895,7 +895,7 @@ onMount(async () => {
       <fieldset>
         <legend class="font-medium text-ink text-sm">{{ myReview() ? 'Your review' : 'What did you think?' }}</legend>
         <div class="flex gap-1 mt-2">
-          <button :for="value in [1, 2, 3, 4, 5]" type="button" class="inline-flex items-center justify-center size-11 rounded-full transition-colors" :class="stars() >= value ? 'text-accent' : 'text-muted hover:text-ink'" :aria-pressed="stars() === value" :aria-label="value + (value === 1 ? ' star' : ' stars')" @click="stars.set(value)"><span class="size-6 i-hugeicons-star" aria-hidden="true"></span></button>
+          <button :for="value in [1, 2, 3, 4, 5]" :key="value" type="button" class="inline-flex items-center justify-center size-11 rounded-full transition-colors" :class="stars() >= value ? 'text-accent' : 'text-muted hover:text-ink'" :aria-pressed="stars() === value" :aria-label="value + (value === 1 ? ' star' : ' stars')" @click="stars.set(value)"><span class="size-6 i-hugeicons-star" aria-hidden="true"></span></button>
         </div>
       </fieldset>
       <label for="cursio-review" class="block mt-4 font-medium text-ink text-sm">A few words, if you like</label>
@@ -910,7 +910,7 @@ onMount(async () => {
     <p class="mt-6 p-4 max-w-2xl text-muted text-sm bg-tint rounded-xl" :hidden="!myReview()?.hidden" hidden>Your review was taken down by the academy.</p>
 
     <ul class="flex flex-col gap-4 mt-8 max-w-2xl">
-      <li :for="review in reviews()" class="p-5 bg-surface border border-line rounded-2xl">
+      <li :for="review in reviews()" :key="review.id" class="p-5 bg-surface border border-line rounded-2xl">
         <p class="flex flex-wrap gap-x-3 gap-y-1 items-center text-sm">
           <span class="font-medium text-ink">{{ review.author }}</span>
           <span class="tabular-nums text-ink">{{ review.rating }} of 5</span>

@@ -109,7 +109,7 @@ onMount(async () => {
       scanner of any app that installs the package generate them. --}}
     <span hidden class="i-hugeicons-award-01 i-hugeicons-champion i-hugeicons-fire i-hugeicons-footprints i-hugeicons-quiz-01 i-hugeicons-target-02 i-hugeicons-task-done-01"></span>
     <ul class="flex flex-wrap gap-2">
-      <li :for="badge in earned()?.badges || []" class="inline-flex gap-2 items-center px-3 h-9 text-ink text-sm bg-accent-soft rounded-full" :title="badge.earnedBy">
+      <li :for="badge in earned()?.badges || []" :key="badge.key" class="inline-flex gap-2 items-center px-3 h-9 text-ink text-sm bg-accent-soft rounded-full" :title="badge.earnedBy">
         <span class="size-4 text-accent" :class="badge.icon" aria-hidden="true"></span>{{ badge.title }}
       </li>
     </ul>
@@ -119,7 +119,7 @@ onMount(async () => {
   <section class="mt-10" :hidden="watching().length === 0" hidden aria-labelledby="continue-heading">
     <h2 id="continue-heading" class="font-medium text-muted text-sm">Pick up where you left off</h2>
     <ul class="grid gap-3 grid-cols-1 md:grid-cols-2 mt-3">
-      <li :for="entry in watching()">
+      <li :for="entry in watching()" :key="entry.slug">
         <a :href="entry.href" class="block p-5 h-full bg-surface hover:bg-tint border border-line rounded-2xl transition-colors">
           <p class="font-medium text-ink">{{ entry.title }}</p>
           <p class="mt-1 text-muted text-sm">{{ entry.nextTitle ? 'Next: ' + entry.nextTitle : '' }}</p>
@@ -142,7 +142,7 @@ onMount(async () => {
     <section class="mt-4" :hidden="searched() === ''" hidden aria-live="polite" aria-label="Search results">
       <p class="text-muted text-sm" :hidden="results().length > 0">Nothing matches "{{ searched() }}".</p>
       <ul class="flex flex-col gap-2">
-        <li :for="item in results()">
+        <li :for="item in results()" :key="item.href">
           <a :href="item.href" class="flex flex-wrap gap-x-3 gap-y-1 items-center px-4 py-3 bg-surface hover:bg-tint border border-line rounded-xl transition-colors">
             <span class="font-medium text-ink">{{ item.title }}</span>
             <span class="text-muted text-sm" :hidden="item.kind === 'course'">{{ item.courseTitle }}, {{ lessonWord }} {{ item.episode }}</span>

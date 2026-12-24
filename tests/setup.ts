@@ -23,6 +23,12 @@ applyRuntimeDirectoryEnv()
 // exactly as it does in the running app.
 await bootTestEnvironment()
 
+// The boot gives the run an empty SQLite database of its own, so no test writes
+// into the developer's. Build its tables here: the feature tests query them.
+// Imported after the boot, which must choose the database before it is opened.
+const { refreshDatabase } = await import('@stacksjs/testing/database')
+await refreshDatabase()
+
 // `@stacksjs/stx`'s reactivity flushes effects through requestAnimationFrame,
 // which Bun's non-DOM test runtime does not provide. It schedules through a
 // NESTED rAF, so the inner callback lands well after the test that triggered
